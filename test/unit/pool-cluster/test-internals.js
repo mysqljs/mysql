@@ -36,5 +36,10 @@ server.listen(0, function (err) {
   var wrongPoolNamespace = cluster.of('*', 'RR2');
   assert.strictEqual(poolNamespace, wrongPoolNamespace);
 
+  cluster.add('/^MASTER$/', poolConfig);
+  assert.notStrictEqual(cluster.of('/^MASTER$/'), cluster.of(/^MASTER$/));
+  assert.deepEqual(cluster._findNodeIds('/^MASTER$/'), ['/^MASTER$/']);
+  assert.deepEqual(cluster._findNodeIds(/^MASTER$/), ['MASTER']);
+
   server.destroy();
 });

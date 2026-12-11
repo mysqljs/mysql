@@ -6,6 +6,7 @@ you spot any mistakes.
 
 ## HEAD
 
+* Fix PoolCluster cache collisions between string and regular expression patterns
 * Accept the `maxVersion` and `minVersion` properties in connection `ssl` option #2301 #2304
 * Support Node.js 14.x
 * Support Node.js 15.x
