@@ -28,6 +28,8 @@
   - [release](#release)
 - [Closing all the connections in a pool](#closing-all-the-connections-in-a-pool)
 - [PoolCluster](#poolcluster)
+  - [PoolCluster events](#poolcluster-events)
+    - [nodeError](#nodeerror)
   - [PoolCluster options](#poolcluster-options)
 - [Switching users and altering connection state](#switching-users-and-altering-connection-state)
 - [Server disconnects](#server-disconnects)
@@ -612,6 +614,24 @@ poolCluster.end(function (err) {
   // all connections in the pool cluster have ended
 });
 ```
+
+### PoolCluster events
+
+#### nodeError
+
+The cluster emits `nodeError` each time it fails to get a connection from a
+node. The listener receives the node ID and the original error. This lets you
+observe failed attempts even when a retry succeeds on another node.
+
+```js
+poolCluster.on('nodeError', function (nodeId, error) {
+  console.error('Could not get a connection from %s: %s', nodeId, error.code);
+});
+```
+
+This event applies to both `getConnection()` and queries made through
+`poolCluster.of(...).query()`. It does not report SQL errors after a connection
+has been acquired.
 
 ### PoolCluster options
 
